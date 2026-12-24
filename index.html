@@ -1,4 +1,7 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#250b30"><title>W&A Açaí Delivery | Cardápio</title><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#250b30"><title>W&A Açaí Delivery | Cardápio</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#1c0926;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif;line-height:1.45}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f2b5fa;outline-offset:3px}button{border:0}a{color:inherit;text-decoration:none}header{background:#2d0b38;border-bottom:1px solid #5b235f}.wrap{width:min(100% - 32px,1000px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}.top strong{font-size:18px;letter-spacing:-.5px}.top span{font-size:12px;color:#d7bfdf}.contact{font-size:14px;color:#f6d8f5}.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 35%,#6d146c 0,#390d49 46%,#240b32 90%);border-bottom:1px solid #692066}.hero-inner{display:flex;align-items:center;gap:28px;min-height:230px;padding:28px 0}.brand{width:144px;height:144px;border-radius:50%;flex:none;object-fit:contain;clip-path:circle(49.2%);filter:drop-shadow(0 9px 20px #10001955)}.hero-copy{max-width:500px}.hero h1{font-size:clamp(25px,5vw,42px);line-height:1.08;margin:0 0 10px;letter-spacing:-1.2px}.hero p{color:#e2c6e7;margin:0;font-size:15px}.hero .sub{font-size:13px;color:#f5a6e6;margin-bottom:8px;font-weight:700}.hero-deco{position:absolute;z-index:-1;width:330px;height:330px;right:-90px;bottom:-195px;border:45px solid #aa238249;border-radius:50%}.tabs{position:sticky;top:0;z-index:3;background:#1c0926eF;backdrop-filter:blur(12px);border-bottom:1px solid #4b2254}.tab-inner{display:flex;gap:8px;padding:12px 0;overflow:auto}.tab{padding:10px 18px;border-radius:8px;color:#d8c1df;white-space:nowrap;font-weight:650;font-size:14px}.tab.active,.tab:hover{background:#9d187e;color:white}.section{scroll-margin-top:76px;margin:27px 0 35px}.heading{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:13px;gap:8px}.heading h2{font-size:23px;letter-spacing:-.5px;margin:0}.heading span{color:#c2a9ca;font-size:13px}.products{display:grid;grid-template-columns:1fr 1fr;gap:13px}.product{display:flex;gap:13px;padding:12px;background:#31143d;border:1px solid #522659;border-radius:14px;align-items:center;min-width:0}.photo{position:relative;overflow:hidden;width:132px;aspect-ratio:1;flex:none;border-radius:10px;background:#64245b}.details{flex:1;min-width:0}.details h3{font-size:17px;line-height:1.2;margin:0 0 6px;letter-spacing:-.25px}.details p{font-size:13px;color:#d6bddc;margin:0 0 10px}.foot{display:flex;align-items:center;justify-content:space-between;gap:6px}.price small{display:block;font-size:11px;color:#c9a9cf}.price b{font-size:18px;white-space:nowrap}.order{background:#b41988;color:#fff;font-weight:750;padding:9px 12px;border-radius:8px;font-size:14px}.order:hover,.primary:hover{background:#d021a5}.notice{font-size:13px;color:#c8a9ce}.combo-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.combo-list .product{min-height:135px}.combo-list .photo{width:99px}.footer{border-top:1px solid #49204c;padding:24px 0 100px;color:#c7a9cf;font-size:13px;text-align:center}.floating{position:fixed;z-index:5;bottom:16px;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),440px);padding:14px 18px;border-radius:12px;background:#ad1685;color:#fff;box-shadow:0 5px 22px #0008;display:flex;align-items:center;gap:12px;font-weight:700}.floating .count{background:#ffffff26;border-radius:7px;padding:2px 9px}.floating .total{margin-left:auto}.overlay{position:fixed;inset:0;background:#0009;display:none;z-index:20;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}.overlay.open{display:flex}.sheet{background:#2a1235;border:1px solid #633069;border-radius:22px 22px 0 0;width:min(100%,520px);padding:24px 20px max(24px,env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;box-shadow:0 -5px 30px #0006}.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.sheet h2{font-size:22px;margin:0}.close{font-size:24px;background:#ffffff12;color:white;border-radius:50%;width:38px;height:38px;flex:none}.sheet h3{font-size:16px;margin:22px 0 9px}.sheet p{color:#d5bfdc;font-size:14px}.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.size{color:white;background:#3d1b48;border:1px solid #77427a;border-radius:10px;padding:12px 4px;text-align:center}.size.active{border:2px solid #e75ec6;background:#632153}.size b{display:block;font-size:16px}.size small{font-size:13px;color:#e5c6e8}.ingredients{display:flex;flex-wrap:wrap;gap:7px}.ingredient{background:#43224b;color:#ebd9ee;border:1px solid #6b3b72;padding:6px 10px;border-radius:20px;font-size:13px}.quantity{display:flex;align-items:center;gap:14px;margin:18px 0}.qty{width:35px;height:35px;background:#51295b;border-radius:8px;color:white;font-size:20px}.primary{width:100%;padding:15px;background:#b41988;color:#fff;font-weight:750;border-radius:10px;margin-top:10px}.cart-line{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #60305e}.cart-line .info{flex:1}.cart-line small{display:block;color:#d1b9db}.cart-line button{font-size:18px}.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:20px 0}.preview{border:1px solid #724379;padding:12px;border-radius:8px;font-size:13px;color:#e8d1ea}.empty{padding:35px 0;text-align:center}.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#f5e9fa;color:#391343;padding:10px 18px;border-radius:9px;z-index:30;font-weight:650;white-space:nowrap;display:none}.toast.show{display:block}
 @media(max-width:680px){.hero-inner{min-height:174px;gap:15px;padding:20px 0}.brand{width:112px;height:112px}.hero h1{font-size:25px}.hero p{font-size:13px}.hero .sub{font-size:12px}.products,.combo-list{grid-template-columns:1fr}.product{padding:10px;gap:11px}.photo{width:110px}.details h3{font-size:16px}.details p{font-size:13px;margin-bottom:8px}.order{padding:9px 12px}.section{margin:22px 0 28px}.heading h2{font-size:22px}.top strong{font-size:16px}.contact{font-size:13px}.heading span{font-size:12px}.tab{padding:10px 16px}.combo-list .photo{width:100px}.combo-list .product{min-height:116px}}
 @media(max-width:350px){.photo{width:86px}.wrap{width:calc(100% - 22px)}.brand{width:94px;height:94px}.price b{font-size:16px}}
@@ -60,6 +63,28 @@ body::after{content:"";position:fixed;left:50%;top:50%;width:min(78vw,500px);asp
 .photo::after{content:"";position:absolute;inset:0;z-index:10;background:var(--nj-marca) center 47%/96% auto no-repeat;opacity:.68;pointer-events:none;user-select:none}
 .hero::after{content:"";position:absolute;right:3%;bottom:8%;width:clamp(72px,19vw,180px);aspect-ratio:3/2;background:var(--nj-marca) center/contain no-repeat;opacity:.36;pointer-events:none;user-select:none}
 @media(max-width:680px){body::after{width:min(84vw,400px)}.hero::after{right:2%;bottom:6%;opacity:.27}}
+/* Revisão 1.6 — GPS e seletor de entrega da base Cardápio Sob Medida. */
+.location-box{background:#371940;border:1px solid #86528d;border-radius:12px;padding:12px;margin:8px 0 12px}
+.location-box [hidden]{display:none!important}
+.location-box .location-gps{margin:0;background:#a92987;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px}
+.location-box .location-gps:hover{background:#c13c9d}
+.location-box .secondary{margin-top:8px;padding:12px}
+.location-box button:disabled{opacity:.65;cursor:wait}
+.location-box .location-help,.location-box .location-status{font-size:13px;line-height:1.4;margin:9px 0 0;overflow-wrap:anywhere}
+.location-box .location-status{color:#f1cfb0}.location-box .location-status[data-state="success"]{color:#bde7c1}
+.location-box .location-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:9px;font-size:13px}
+.location-box .location-links a{color:#f2b5fa;text-decoration:underline}
+.location-box .location-remove{border:0;background:none;color:#e5bfdc;text-decoration:underline;padding:7px 0}
+.location-box .location-source{display:block;color:#d5bfdc;font-size:11px;margin-top:8px}
+.location-box .location-source a{text-decoration:underline}
+#deliveryPinPanel{margin-top:12px}
+#deliveryLeaflet,#deliveryPinCanvas{width:100%;height:clamp(210px,38vh,320px);display:block;border:1px solid #86528d;border-radius:9px}
+#deliveryPinCanvas{height:auto;touch-action:none;background:#f4f1e9}
+#deliveryLeaflet{isolation:isolate;z-index:1;background:#f4f1e9;color:#222}
+.delivery-map-controls{display:grid;grid-template-columns:43px 43px 1fr;gap:7px;margin:9px 0 0;scroll-margin-bottom:12px}
+.delivery-map-controls button{color:white;background:#573063;border:1px solid #86528d;border-radius:8px;min-height:44px;padding:8px}
+.delivery-map-controls #deliveryPinUse{grid-column:1/-1;background:#a92987;font-weight:750}
+.location-box #deliveryPinStatus{font-size:13px;margin:5px 0 0}
 </style></head><body>
 
 <div class="hero"><div class="hero-deco"></div><div class="wrap hero-inner"><img class="brand" src="assets/logo.webp" alt="Logomarca W&A Açaí Delivery"><div class="hero-copy"><h1>Seu açaí, do seu jeito.</h1><p>Escolha seu sabor e tamanho, ou aproveite nossos combos.</p><div class="shop-meta"><span id="shop-status">Atendimento: 14h às 00h</span><span>Barra do Garças – MT</span></div></div></div></div>
@@ -68,6 +93,11 @@ body::after{content:"";position:fixed;left:50%;top:50%;width:min(78vw,500px);asp
 <footer class="footer"><div class="wrap">W&A Açaí Delivery · Atendimento: 14h às 00h<br><a href="https://www.instagram.com/wea_acai_delivery/" target="_blank" rel="noopener noreferrer">@wea_acai_delivery</a><br>Desenvolvimento N&J Tecnologia</div></footer>
 <button class="floating" id="cart-button"><span class="count" id="cart-count">0</span> Meu pedido <span class="total" id="cart-total">R$ 0,00</span></button>
 <div class="overlay" id="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-label="Detalhes do pedido" id="sheet"></div></div><div id="toast" class="toast" role="status">Adicionado ao pedido!</div>
+<script src="bases/mapa-entrega/bairros-referencia.js?v=1"></script>
+<script src="bases/mapa-entrega/motor-rotas.js?v=1"></script>
+<script src="bases/mapa-entrega/mapa-interno.js?v=1"></script>
+<script src="bases/mapa-entrega/seletor-mapa.js?v=1"></script>
+<script src="localizacao.js?v=1.6"></script>
 <script>
 const base=['Leite condensado','Leite Ninho','Granola','Paçoca','Morango','Banana'],special=[...base,'Disquete','Gotas de chocolate'],truf=[...base,'Chocolate com avelã'], tradCombo=base.filter(x=>x!=='Paçoca'), promoIng=['Leite condensado','Leite Ninho','Banana','Granola'];
 const products=[
@@ -94,7 +124,7 @@ document.querySelector('#individuals').innerHTML=products.filter(p=>!p.type).map
 document.querySelector('#combos-list').innerHTML=products.filter(p=>p.type==='combo').map(card).join('');
 document.querySelector('#promos').innerHTML=products.filter(p=>p.type==='promo').map(card).join('');
 let cart=[],selected=null,size=0,qty=1;const sheet=document.querySelector('#sheet'), overlay=document.querySelector('#overlay');
-function show(){overlay.classList.add('open');document.body.style.overflow='hidden'}function closeSheet(){overlay.classList.remove('open');document.body.style.overflow=''}
+function show(){overlay.classList.add('open');document.body.style.overflow='hidden'}function closeSheet(){guardarFormulario();WA_LOCALIZACAO.suspender();overlay.classList.remove('open');document.body.style.overflow=''}
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeSheet()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 function choose(id){selected=products.find(p=>p.id===id);size=0;qty=1;renderProduct();show()}
 let customFlavor=0, customSize=0, customQty=1, customIngredients=[];
@@ -123,7 +153,7 @@ function setSize(i){size=i;renderProduct()}function setQty(n){qty=Math.max(1,qty
 function add(){const p=selected,key=p.id+'-'+size,found=cart.find(x=>x.key===key);if(found)found.qty+=qty;else cart.push({key,name:p.name,desc:p.prices?[300,500,700][size]+' ml':p.desc,price:p.prices?p.prices[size]:p.price,qty});update();closeSheet();const t=document.querySelector('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 const total=()=>cart.reduce((s,x)=>s+x.price*x.qty,0);function update(){document.querySelector('#cart-total').textContent=money(total());document.querySelector('#cart-count').textContent=cart.reduce((s,x)=>s+x.qty,0)}
 function change(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);update();renderCart()}
-function renderCart(){sheet.innerHTML='<div class="sheet-head"><h2>Meu pedido</h2><button class="close" onclick="closeSheet()" aria-label="Fechar">×</button></div>'+(cart.length?cart.map((x,i)=>'<div class="cart-line"><div class="info"><b>'+x.name+'</b><small>'+x.desc+'</small><small>'+money(x.price*x.qty)+'</small></div><button class="qty" onclick="change('+i+',-1)">−</button><b>'+x.qty+'</b><button class="qty" onclick="change('+i+',1)">+</button></div>').join('')+'<div class="sum"><span>Subtotal</span><span>'+money(total())+'</span></div>'+'<p>Taxa de entrega calculada conforme endereço e horário.</p><button class="primary" onclick="finish()">Continuar pedido</button>':'<div class="empty">Seu pedido está vazio.<br><button class="primary" onclick="closeSheet()">Escolher produtos</button></div>')}
+function renderCart(){WA_LOCALIZACAO.suspender();sheet.innerHTML='<div class="sheet-head"><h2>Meu pedido</h2><button class="close" onclick="closeSheet()" aria-label="Fechar">×</button></div>'+(cart.length?cart.map((x,i)=>'<div class="cart-line"><div class="info"><b>'+x.name+'</b><small>'+x.desc+'</small><small>'+money(x.price*x.qty)+'</small></div><button class="qty" onclick="change('+i+',-1)">−</button><b>'+x.qty+'</b><button class="qty" onclick="change('+i+',1)">+</button></div>').join('')+'<div class="sum"><span>Subtotal</span><span>'+money(total())+'</span></div>'+'<p>Taxa de entrega calculada conforme endereço e horário.</p><button class="primary" onclick="finish()">Continuar pedido</button>':'<div class="empty">Seu pedido está vazio.<br><button class="primary" onclick="closeSheet()">Escolher produtos</button></div>')}
 
 // Dados comerciais confirmados nos materiais da loja.
 // Bairros próximos não foram enumerados: só Nova Barra é reconhecida automaticamente.
@@ -141,12 +171,12 @@ function minutosLocais(data=new Date()){
   return Number(parts.find(x=>x.type==='hour').value)*60+Number(parts.find(x=>x.type==='minute').value);
 }
 function aberto(min=minutosLocais()){return min>=LOJA.abertura&&min<LOJA.fechamento}
-function taxaEntrega(bairro,subtotal,min=minutosLocais()){
-  return aberto(min)&&min<LOJA.fimFreteGratis&&subtotal>=LOJA.minimoFreteGratis&&LOJA.bairrosGratuitos.includes(normalizar(bairro))?0:null;
+function taxaEntrega(bairro,subtotal,min=minutosLocais(),cidade='Barra do Garças'){
+  return normalizar(cidade)===normalizar('Barra do Garças')&&aberto(min)&&min<LOJA.fimFreteGratis&&subtotal>=LOJA.minimoFreteGratis&&LOJA.bairrosGratuitos.includes(normalizar(bairro))?0:null;
 }
 function statusLoja(){const el=document.querySelector('#shop-status');el.textContent=(aberto()?'Aberto agora':'Fora do horário')+' · 14h às 00h'}
 statusLoja();setInterval(statusLoja,30000);
-let dadosEntrega={nome:'',telefone:'',bairro:'',endereco:'',numero:'',referencia:'',pagamento:'',troco:'',obs:''};
+let dadosEntrega={nome:'',telefone:'',cidade:'Barra do Garças',bairro:'',endereco:'',numero:'',referencia:'',pagamento:'',troco:'',obs:''};
 function guardarFormulario(){const form=document.querySelector('#checkout-form');if(form)for(const campo of Object.keys(dadosEntrega)){const el=form.elements.namedItem(campo);if(el)dadosEntrega[campo]=el.value.trim()}}
 function preencherFormulario(form){for(const campo of Object.keys(dadosEntrega)){const el=form.elements.namedItem(campo);if(el)el.value=dadosEntrega[campo]}}
 function finish(){
@@ -154,7 +184,29 @@ function finish(){
   sheet.innerHTML=`<div class="sheet-head"><h2>Finalizar pedido</h2><button class="close" onclick="closeSheet()" aria-label="Fechar">×</button></div><form class="checkout" id="checkout-form">
   <label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required maxlength="100">
   <label for="telefone">WhatsApp com DDD</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="(66) 99999-9999">
-  <h3>Endereço de entrega</h3><label for="bairro">Bairro</label><input id="bairro" name="bairro" required maxlength="100" placeholder="Ex.: Nova Barra">
+  <h3>Endereço de entrega</h3>
+  <div class="location-box">
+    <button type="button" class="primary location-gps" id="localizar" aria-describedby="privacidade-localizacao">📍 <span id="texto-botao-localizacao">Usar minha localização (GPS)</span></button>
+    <button type="button" class="primary secondary" id="abrir-mapa-interno">Escolher local no mapa</button>
+    <p class="location-help" id="privacidade-localizacao">Use o GPS ou marque o ponto de entrega. O mapa interno sugere o endereço; Photon e BigDataCloud podem completar dados ausentes. Confira e corrija os dados antes de enviar.</p>
+    <div id="deliveryPinPanel" hidden>
+      <p class="location-help">Toque no ponto de entrega ou arraste o marcador. No mapa local, toque para marcar e arraste para navegar.</p>
+      <div id="deliveryLeaflet" hidden aria-label="Mapa interativo da entrega"></div>
+      <canvas id="deliveryPinCanvas" width="720" height="440" tabindex="0" hidden aria-label="Mapa local: toque para marcar ou use setas e Enter"></canvas>
+      <div class="delivery-map-controls">
+        <button type="button" id="deliveryPinZoomIn" aria-label="Aproximar mapa">+</button>
+        <button type="button" id="deliveryPinZoomOut" aria-label="Afastar mapa">−</button>
+        <button type="button" id="deliveryPinCancel">Fechar mapa</button>
+        <button type="button" id="deliveryPinUse">Usar este ponto</button>
+      </div>
+      <p id="deliveryPinStatus" aria-live="polite"></p>
+    </div>
+    <p class="location-status" id="estado-localizacao" role="status" aria-live="polite" hidden></p>
+    <div class="location-links" id="location-links" hidden><a id="link-localizacao" target="_blank" rel="noopener noreferrer">Ver ponto no mapa</a><button type="button" class="location-remove" id="remover-localizacao">Remover ponto</button></div>
+    <small class="location-source" id="fonte-localizacao" hidden>Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></small>
+  </div>
+  <label for="cidade">Cidade</label><input id="cidade" name="cidade" required maxlength="100">
+  <label for="bairro">Bairro</label><input id="bairro" name="bairro" required maxlength="100" placeholder="Ex.: Nova Barra">
   <label for="endereco">Rua ou avenida</label><input id="endereco" name="endereco" required maxlength="180">
   <div class="pair"><div><label for="numero">Número</label><input id="numero" name="numero" required maxlength="30" placeholder="Número ou S/N"></div><div><label for="referencia">Referência</label><input id="referencia" name="referencia" maxlength="180" placeholder="Opcional"></div></div>
   <h3>Pagamento</h3><label for="pagamento">Forma de pagamento</label><select id="pagamento" name="pagamento" required><option value="">Selecione</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão">Cartão</option></select>
@@ -163,13 +215,13 @@ function finish(){
   <div class="checkout-summary"><div class="sum"><span>Produtos</span><span>${money(total())}</span></div><div class="sum"><span>Entrega</span><span id="taxa-label"></span></div><p id="fee-note"></p><p id="hours-note"></p><div class="sum"><span id="total-label">Total</span><span id="checkout-total"></span></div></div>
   <p class="error" id="checkout-error" role="alert"></p>
   <button class="primary whatsapp" type="submit">Enviar pedido pelo WhatsApp</button><button class="primary secondary" type="button" onclick="guardarFormulario();renderCart()">Voltar ao carrinho</button></form>`;
-  const form=document.querySelector('#checkout-form');preencherFormulario(form);
+  const form=document.querySelector('#checkout-form');preencherFormulario(form);WA_LOCALIZACAO.conectar(form,atualizarCheckout);
   form.addEventListener('input',atualizarCheckout);form.addEventListener('change',atualizarCheckout);
   form.addEventListener('submit',enviarPedido);atualizarCheckout();sheet.scrollTop=0;
 }
 function atualizarCheckout(){
   guardarFormulario();
-  const taxa=taxaEntrega(dadosEntrega.bairro,total()), cartao=dadosEntrega.pagamento==='Cartão';
+  const taxa=taxaEntrega(dadosEntrega.bairro,total(),minutosLocais(),dadosEntrega.cidade), cartao=dadosEntrega.pagamento==='Cartão';
   document.querySelector('#troco-area').hidden=dadosEntrega.pagamento!=='Dinheiro';
   document.querySelector('#payment-note').textContent=cartao?'Cartão com acréscimo: valor confirmado pela loja.':dadosEntrega.pagamento==='Dinheiro'?'Preferência por dinheiro trocado.':'';
   document.querySelector('#taxa-label').textContent=taxa===0?'GRÁTIS':'A confirmar';
@@ -181,15 +233,16 @@ function atualizarCheckout(){
 function mensagemPedido(d,taxa){
   const cartao=d.pagamento==='Cartão', telefone=d.telefone.replace(/\D/g,'');
   const id='WA-'+Date.now().toString(36).toUpperCase();
-  return ['*W&A AÇAÍ DELIVERY*','Pedido: '+id,'','👤 *CLIENTE*','Nome: '+d.nome,'WhatsApp: '+telefone,'','🛒 *PRODUTOS*',...cart.map(x=>'*'+x.qty+'x '+x.name+' — '+money(x.price*x.qty)+'*\n'+x.desc),'','Produtos: '+money(total()),'Taxa de entrega: '+(taxa===0?'GRÁTIS':'A confirmar pela loja'),(taxa===0&&!cartao?'Total: ':'Subtotal confirmado: ')+money(total()),'','💲 *PAGAMENTO*',d.pagamento+(cartao?' (acréscimo a confirmar)':''),...(d.pagamento==='Dinheiro'&&d.troco?['Troco para: '+d.troco]:[]),'','🗺️ *ENTREGA*','Cidade: Barra do Garças – MT','Bairro: '+d.bairro,'Endereço: '+d.endereco+', '+d.numero,...(d.referencia?['Referência: '+d.referencia]:[]),...(d.obs?['','Observações: '+d.obs]:[]),...(!aberto()?['','Pedido realizado fora do horário informado; confirmar atendimento.']:[])].join('\n');
+  return ['*W&A AÇAÍ DELIVERY*','Pedido: '+id,'','👤 *CLIENTE*','Nome: '+d.nome,'WhatsApp: '+telefone,'','🛒 *PRODUTOS*',...cart.map(x=>'*'+x.qty+'x '+x.name+' — '+money(x.price*x.qty)+'*\n'+x.desc),'','Produtos: '+money(total()),'Taxa de entrega: '+(taxa===0?'GRÁTIS':'A confirmar pela loja'),(taxa===0&&!cartao?'Total: ':'Subtotal confirmado: ')+money(total()),'','💲 *PAGAMENTO*',d.pagamento+(cartao?' (acréscimo a confirmar)':''),...(d.pagamento==='Dinheiro'&&d.troco?['Troco para: '+d.troco]:[]),'','🗺️ *ENTREGA*','Cidade: '+d.cidade,'Bairro: '+d.bairro,'Endereço: '+d.endereco+', '+d.numero,...(d.referencia?['Referência: '+d.referencia]:[]),...(WA_LOCALIZACAO.link()?['Localização: '+WA_LOCALIZACAO.link()]:[]),...(d.obs?['','Observações: '+d.obs]:[]),...(!aberto()?['','Pedido realizado fora do horário informado; confirmar atendimento.']:[])].join('\n');
 }
 function enviarPedido(e){
   e.preventDefault();guardarFormulario();
   const erro=document.querySelector('#checkout-error'),d=dadosEntrega, telefone=d.telefone.replace(/\D/g,'');
   if(!cart.length){erro.textContent='Seu pedido está vazio.';return}
-  if(!d.nome||!d.bairro||!d.endereco||!d.numero||!d.pagamento||!/^([1-9]\d)\d{8,9}$/.test(telefone)){erro.textContent='Confira nome, WhatsApp com DDD, endereço e pagamento.';return}
+  if(!d.nome||!d.cidade||!d.bairro||!d.endereco||!d.numero||!d.pagamento||!/^([1-9]\d)\d{8,9}$/.test(telefone)){erro.textContent='Confira nome, WhatsApp com DDD, endereço e pagamento.';return}
   erro.textContent='';
-  const mensagem=mensagemPedido(d,taxaEntrega(d.bairro,total()));
+  if(WA_LOCALIZACAO.ocupado()){erro.textContent='Aguarde a busca de localização ou conclua a seleção no mapa.';return}
+  const mensagem=mensagemPedido(d,taxaEntrega(d.bairro,total(),minutosLocais(),d.cidade));
   // O cliente confere e envia manualmente no WhatsApp. O site não envia mensagens sozinho.
   window.location.href='https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent(mensagem);
 }
