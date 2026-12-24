@@ -1,11 +1,11 @@
-# W&A Açaí Delivery — Revisão 1.6
+# W&A Açaí Delivery — Revisão 1.7
 
 Cardápio digital mobile first desenvolvido por N&J Tecnologia. HTML, CSS e JavaScript com imagens WebP otimizadas e base local de mapas. Leaflet/OpenStreetMap é usado quando disponível, com mapa local em canvas como alternativa. Abra `index.html` em um navegador ou sirva a pasta em qualquer hospedagem estática.
 
 ## Recursos
 - Catálogo, combos completos, promoção e montagem dos copos individuais com preços e complementos dos anúncios.
 - Carrinho, endereço, pagamento e mensagem formatada para o WhatsApp temporário da N&J Tecnologia (até alteração autorizada pelo proprietário). Nenhum pedido é enviado automaticamente pelo site.
-- GPS mediante autorização, mapa interativo para marcar/ajustar ponto, preenchimento aproximado de cidade, bairro e rua e link do Google Maps na mensagem. Sem GPS, permanece a opção de selecionar no mapa ou digitar o endereço.
+- GPS mediante autorização, mapa interativo para marcar/ajustar ponto, seleção automática de cidade (Aragarças, Pontal do Araguaia ou Barra do Garças), preenchimento aproximado de bairro e rua e link do Google Maps na mensagem. Sem GPS, permanece a opção de selecionar no mapa ou digitar o endereço.
 - A base canônica Cardápio Sob Medida 1.1 está em `bases/mapa-entrega/`. A lógica do checkout está em `localizacao.js`. O número do imóvel continua manual; os dados detectados são editáveis. Photon e BigDataCloud complementam lacunas da base local. O mapa não importa taxas de outras lojas.
 - O cliente pode remover o ponto antes de enviar; coordenadas e endereço não são persistidos no armazenamento do navegador.
 - Horário anunciado: 14h–00h (fuso de Brasília).

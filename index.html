@@ -63,7 +63,7 @@ body::after{content:"";position:fixed;left:50%;top:50%;width:min(78vw,500px);asp
 .photo::after{content:"";position:absolute;inset:0;z-index:10;background:var(--nj-marca) center 47%/96% auto no-repeat;opacity:.68;pointer-events:none;user-select:none}
 .hero::after{content:"";position:absolute;right:3%;bottom:8%;width:clamp(72px,19vw,180px);aspect-ratio:3/2;background:var(--nj-marca) center/contain no-repeat;opacity:.36;pointer-events:none;user-select:none}
 @media(max-width:680px){body::after{width:min(84vw,400px)}.hero::after{right:2%;bottom:6%;opacity:.27}}
-/* Revisão 1.6 — GPS e seletor de entrega da base Cardápio Sob Medida. */
+/* Revisão 1.7 — GPS e seletor de entrega da base Cardápio Sob Medida. */
 .location-box{background:#371940;border:1px solid #86528d;border-radius:12px;padding:12px;margin:8px 0 12px}
 .location-box [hidden]{display:none!important}
 .location-box .location-gps{margin:0;background:#a92987;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px}
@@ -97,7 +97,7 @@ body::after{content:"";position:fixed;left:50%;top:50%;width:min(78vw,500px);asp
 <script src="bases/mapa-entrega/motor-rotas.js?v=1"></script>
 <script src="bases/mapa-entrega/mapa-interno.js?v=1"></script>
 <script src="bases/mapa-entrega/seletor-mapa.js?v=1"></script>
-<script src="localizacao.js?v=1.6"></script>
+<script src="localizacao.js?v=1.7"></script>
 <script>
 const base=['Leite condensado','Leite Ninho','Granola','Paçoca','Morango','Banana'],special=[...base,'Disquete','Gotas de chocolate'],truf=[...base,'Chocolate com avelã'], tradCombo=base.filter(x=>x!=='Paçoca'), promoIng=['Leite condensado','Leite Ninho','Banana','Granola'];
 const products=[
@@ -205,7 +205,13 @@ function finish(){
     <div class="location-links" id="location-links" hidden><a id="link-localizacao" target="_blank" rel="noopener noreferrer">Ver ponto no mapa</a><button type="button" class="location-remove" id="remover-localizacao">Remover ponto</button></div>
     <small class="location-source" id="fonte-localizacao" hidden>Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></small>
   </div>
-  <label for="cidade">Cidade</label><input id="cidade" name="cidade" required maxlength="100">
+  <label for="cidade">Cidade</label>
+  <select id="cidade" name="cidade" required>
+    <option value="" disabled>Selecione a cidade</option>
+    <option value="Aragarças">Aragarças – GO</option>
+    <option value="Pontal do Araguaia">Pontal do Araguaia – MT</option>
+    <option value="Barra do Garças" selected>Barra do Garças – MT</option>
+  </select>
   <label for="bairro">Bairro</label><input id="bairro" name="bairro" required maxlength="100" placeholder="Ex.: Nova Barra">
   <label for="endereco">Rua ou avenida</label><input id="endereco" name="endereco" required maxlength="180">
   <div class="pair"><div><label for="numero">Número</label><input id="numero" name="numero" required maxlength="30" placeholder="Número ou S/N"></div><div><label for="referencia">Referência</label><input id="referencia" name="referencia" maxlength="180" placeholder="Opcional"></div></div>
